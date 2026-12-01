@@ -1,4 +1,4 @@
-﻿sample_id,fasta_path,pathogen,subtype,segment
+sample_id,fasta_path,pathogen,subtype,segment
 SRR28958948,https://raw.githubusercontent.com/CDCgov/oamd-bio-test-data/nextstrainwrapper/testdata/influenza/SRR28958948_4.fa,FLU,B,HA
 SRR28958948,https://raw.githubusercontent.com/CDCgov/oamd-bio-test-data/nextstrainwrapper/testdata/influenza/SRR28958948_6.fa,FLU,B,NA
 SRR31650184_FLU_LACPHL-INF00673,https://raw.githubusercontent.com/CDCgov/oamd-bio-test-data/nextstrainwrapper/testdata/influenza/SRR31650184_FLU_LACPHL-INF00673_4.fa,FLU,H1N1,HA
