@@ -43,6 +43,7 @@ This branch holds the inputs of the [MSATree](https://github.com/cdcent/oamd-bio
 | `dsid/fake_dsids_for_testing.fa` | Two made-up DSIDs, `abc1` and `xyz2`, holding the N-450 regions of `test_sample_3` and `test_sample_8` | `--n450_dsid_db` | Made for the tests in `287f11f` |
 | `microreactshapes/metadata*.csv` | Collection date and place of the samples in the matching samplesheet | `--metadata` | Made for the tests |
 | `microreactshapes/geolocation.csv` | Geolocation centroid lookup | `--geolocation` | Copy of `data/genomics/viral/measles/microreactshapes/geolocation.csv` on the `modules` branch (`e816abc`) |
+| `phylogeny/msatree.mafft.fas`, `phylogeny/msatree.fasttree.nwk` | MAFFT alignment of the 4 `test` samples, and its FastTree tree | Tests of the `AUGUR_REFINE`, `AUGUR_ANCESTRAL` and `AUGUR_EXPORT` modules and the `AUSPICE_EXPORT` subworkflow | Written by MSATree 2.0.0dev with `-profile test --skip_hashing` (MAFFT 7.525, FastTree 2.2.0) |
 | `samplesheet/*.csv` | Samplesheets that point at the files above. `samplesheet_msatree_too_few.csv` holds 3 samples, too few for phylogeny but enough for an alignment on its own. `samplesheet_msatree_header_conflict.csv` points `test_sample_3` at `test_sample_8.fa`, whose header is another sample's name | `--input` | Made for the tests |
 
 ## Public Domain Standard Notice
