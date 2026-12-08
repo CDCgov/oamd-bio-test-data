@@ -1,0 +1,181 @@
+{
+ "run": {
+  "pipeline": "cdcent/qqq",
+  "pipeline_version": "1.0.0",
+  "commit": null,
+  "revision": null,
+  "repository": null,
+  "run_name": "compassionate_rutherford",
+  "session_id": "ec30384e-ff56-48e7-94cb-311408c8b3f6",
+  "started": "2026-11-27T01:13:41.354230711-07:00",
+  "nextflow_version": "26.04.6",
+  "profile": "test,standard,dev_reg",
+  "container_engine": "docker",
+  "outdir": "s3://bucket/qqq/results",
+  "launch_dir": "/launch",
+  "work_dir": "/work",
+  "project_dir": "/pipeline",
+  "command_line": "nextflow run cdcent/oamd-bio-qqq -profile test --outdir s3://bucket/qqq/results",
+  "params": {
+   "input": "s3://bucket/qqq/results/empty_sample/samplesheet.csv",
+   "outdir": "s3://bucket/qqq/results",
+   "publish_dir_mode": "copy",
+   "keep_orphan_reads": false,
+   "skip_fastp": false,
+   "skip_falco": false,
+   "save_failed_reads": true,
+   "dehoster": "none",
+   "deacon_db": "https://raw.githubusercontent.com/CDCgov/oamd-bio-test-data/qqq-1.0.0/references/sarscov2_genome.k31w15.idx",
+   "deacon_complexity": 0.8,
+   "hostile_db": "https://raw.githubusercontent.com/CDCgov/oamd-bio-test-data/qqq-1.0.0/references/hostile/sarscov2_genome",
+   "hostile_index": "sarscov2_genome",
+   "hostile_large_input_bytes": 1000000000,
+   "sra_scrubber_db": "s3://static-assets/sra-human-scrubber/human_filter.db.20260706v2/human_filter.db.20260706v2",
+   "sra_scrubber_mask": false,
+   "sra_scrubber_save_removed": true,
+   "skip_rrna_depletion": true,
+   "rrna_ref": "s3://static-assets/qqq/panels/silva138.2-ssu-lsu-nr99_rfam15.1-5s_2026112201/silva138.2-ssu-lsu-nr99_rfam15.1-5s_2026112201.fa.gz",
+   "rrna_k": 25,
+   "max_reads": null,
+   "downsample_seed": 42,
+   "pipeline_version": "dev",
+   "tier": "dev"
+  }
+ },
+ "settings": {
+  "keep_orphan_reads": false,
+  "skip_fastp": false,
+  "skip_falco": false,
+  "save_failed_reads": true,
+  "dehoster": "none",
+  "sra_scrubber_save_removed": true,
+  "rrna_depletion": false,
+  "step_order": [
+   "read_filter",
+   "rrna_depletion",
+   "host_removal",
+   "downsampling"
+  ],
+  "max_reads": null
+ },
+ "run_outputs": {
+  "run_report_json": {
+   "path": "s3://bucket/qqq/results/run_report/qqq_run_report.json",
+   "relative_path": "run_report/qqq_run_report.json"
+  },
+  "run_report_html": {
+   "path": "s3://bucket/qqq/results/run_report/qqq_run_report.html",
+   "relative_path": "run_report/qqq_run_report.html"
+  },
+  "talos_samplesheet": {
+   "path": "s3://bucket/qqq/results/run_report/talos_samplesheet.csv",
+   "relative_path": "run_report/talos_samplesheet.csv"
+  },
+  "multiqc_report": {
+   "path": "s3://bucket/qqq/results/multiqc/multiqc_report.html",
+   "relative_path": "multiqc/multiqc_report.html"
+  },
+  "software_versions": {
+   "path": "s3://bucket/qqq/results/pipeline_info/qqq_software_mqc_versions.yml",
+   "relative_path": "pipeline_info/qqq_software_mqc_versions.yml"
+  }
+ },
+ "databases": [],
+ "versions": [
+  {
+   "process": "QQQ:QQQ_READ_PREP:FASTQ_TRIM_MERGE:FALCO",
+   "tool": "falco",
+   "version": "2.0.4"
+  },
+  {
+   "process": "QQQ:QQQ_READ_PREP:FASTQ_TRIM_MERGE:FASTP",
+   "tool": "fastp",
+   "version": "1.4.0"
+  }
+ ],
+ "declared_arguments": [],
+ "records": [
+  {
+   "kind": "input_run",
+   "sample": "real_illumina",
+   "run": "real_illumina_run1",
+   "run_number": 1,
+   "single_end": true,
+   "platform": "illumina",
+   "read_type": "short",
+   "files": [
+    "https://raw.githubusercontent.com/nf-core/test-datasets/modules/data/genomics/sarscov2/illumina/fastq/test_1.fastq.gz"
+   ],
+   "input_format": "fastq"
+  },
+  {
+   "kind": "input_run",
+   "sample": "empty_illumina",
+   "run": "empty_illumina_run1",
+   "run_number": 1,
+   "single_end": true,
+   "platform": "illumina",
+   "read_type": "short",
+   "files": [
+    "s3://bucket/qqq/results/empty_sample/empty.fastq.gz"
+   ],
+   "input_format": "fastq"
+  },
+  {
+   "kind": "fastp_report",
+   "sample": "empty_illumina",
+   "run": "empty_illumina_run1",
+   "tool": "fastp",
+   "file": "empty_illumina_run1.fastp.json"
+  },
+  {
+   "kind": "fastp_failed",
+   "sample": "empty_illumina",
+   "run": "empty_illumina_run1",
+   "files": [
+    {
+     "path": "s3://bucket/qqq/results/empty_illumina/fastp/empty_illumina_run1.fail.fastq.gz",
+     "relative_path": "empty_illumina/fastp/empty_illumina_run1.fail.fastq.gz"
+    }
+   ]
+  },
+  {
+   "kind": "final_reads",
+   "sample": "empty_illumina",
+   "files": [
+    {
+     "path": "s3://bucket/qqq/results/empty_illumina/reads/empty_illumina_run1.fastp.fastq.gz",
+     "relative_path": "empty_illumina/reads/empty_illumina_run1.fastp.fastq.gz"
+    }
+   ]
+  },
+  {
+   "kind": "fastp_failed",
+   "sample": "real_illumina",
+   "run": "real_illumina_run1",
+   "files": [
+    {
+     "path": "s3://bucket/qqq/results/real_illumina/fastp/real_illumina_run1.fail.fastq.gz",
+     "relative_path": "real_illumina/fastp/real_illumina_run1.fail.fastq.gz"
+    }
+   ]
+  },
+  {
+   "kind": "fastp_report",
+   "sample": "real_illumina",
+   "run": "real_illumina_run1",
+   "tool": "fastp",
+   "file": "real_illumina_run1.fastp.json"
+  },
+  {
+   "kind": "final_reads",
+   "sample": "real_illumina",
+   "files": [
+    {
+     "path": "s3://bucket/qqq/results/real_illumina/reads/real_illumina_run1.fastp.fastq.gz",
+     "relative_path": "real_illumina/reads/real_illumina_run1.fastp.fastq.gz"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,276 @@
+{
+ "run": {
+  "pipeline": "cdcent/qqq",
+  "pipeline_version": "1.0.0",
+  "commit": null,
+  "revision": null,
+  "repository": null,
+  "run_name": "distraught_jepsen",
+  "session_id": "f9d145a7-2712-41de-b57e-b27001c96227",
+  "started": "2026-11-27T01:15:18.071303270-07:00",
+  "nextflow_version": "26.04.6",
+  "profile": "test,standard,dev_reg",
+  "container_engine": "docker",
+  "outdir": "s3://bucket/qqq/results",
+  "launch_dir": "/launch",
+  "work_dir": "/work",
+  "project_dir": "/pipeline",
+  "command_line": "nextflow run cdcent/oamd-bio-qqq -profile test --outdir s3://bucket/qqq/results",
+  "params": {
+   "input": "/pipeline/assets/samplesheet_test_bam.csv",
+   "outdir": "s3://bucket/qqq/results",
+   "publish_dir_mode": "copy",
+   "keep_orphan_reads": false,
+   "skip_fastp": true,
+   "skip_falco": false,
+   "save_failed_reads": true,
+   "dehoster": "none",
+   "deacon_db": "https://raw.githubusercontent.com/CDCgov/oamd-bio-test-data/qqq-1.0.0/references/sarscov2_genome.k31w15.idx",
+   "deacon_complexity": 0.8,
+   "hostile_db": "https://raw.githubusercontent.com/CDCgov/oamd-bio-test-data/qqq-1.0.0/references/hostile/sarscov2_genome",
+   "hostile_index": "sarscov2_genome",
+   "hostile_large_input_bytes": 1000000000,
+   "sra_scrubber_db": "s3://static-assets/sra-human-scrubber/human_filter.db.20260706v2/human_filter.db.20260706v2",
+   "sra_scrubber_mask": false,
+   "sra_scrubber_save_removed": true,
+   "skip_rrna_depletion": true,
+   "rrna_ref": "s3://static-assets/qqq/panels/silva138.2-ssu-lsu-nr99_rfam15.1-5s_2026112201/silva138.2-ssu-lsu-nr99_rfam15.1-5s_2026112201.fa.gz",
+   "rrna_k": 25,
+   "max_reads": null,
+   "downsample_seed": 42,
+   "pipeline_version": "dev",
+   "tier": "dev"
+  }
+ },
+ "settings": {
+  "keep_orphan_reads": false,
+  "skip_fastp": true,
+  "skip_falco": false,
+  "save_failed_reads": true,
+  "dehoster": "none",
+  "sra_scrubber_save_removed": true,
+  "rrna_depletion": false,
+  "step_order": [
+   "read_filter",
+   "rrna_depletion",
+   "host_removal",
+   "downsampling"
+  ],
+  "max_reads": null
+ },
+ "run_outputs": {
+  "run_report_json": {
+   "path": "s3://bucket/qqq/results/run_report/qqq_run_report.json",
+   "relative_path": "run_report/qqq_run_report.json"
+  },
+  "run_report_html": {
+   "path": "s3://bucket/qqq/results/run_report/qqq_run_report.html",
+   "relative_path": "run_report/qqq_run_report.html"
+  },
+  "talos_samplesheet": {
+   "path": "s3://bucket/qqq/results/run_report/talos_samplesheet.csv",
+   "relative_path": "run_report/talos_samplesheet.csv"
+  },
+  "multiqc_report": {
+   "path": "s3://bucket/qqq/results/multiqc/multiqc_report.html",
+   "relative_path": "multiqc/multiqc_report.html"
+  },
+  "software_versions": {
+   "path": "s3://bucket/qqq/results/pipeline_info/qqq_software_mqc_versions.yml",
+   "relative_path": "pipeline_info/qqq_software_mqc_versions.yml"
+  }
+ },
+ "databases": [],
+ "versions": [
+  {
+   "process": "QQQ:QQQ_READ_PREP:BAM_TO_FASTQ:SAMTOOLS_COLLATEFASTQ",
+   "tool": "samtools",
+   "version": "1.25"
+  },
+  {
+   "process": "QQQ:QQQ_READ_PREP:FASTQ_TRIM_MERGE:FALCO",
+   "tool": "falco",
+   "version": "2.0.4"
+  }
+ ],
+ "declared_arguments": [],
+ "records": [
+  {
+   "kind": "bam_conversion",
+   "sample": "se_illumina",
+   "run": "se_illumina_run1",
+   "bam": "https://raw.githubusercontent.com/CDCgov/oamd-bio-test-data/qqq-1.0.0/bam_input/ubam_se.bam",
+   "layout": "single-end",
+   "orphan_reads": 0,
+   "orphans": null,
+   "orphan_sample": null
+  },
+  {
+   "kind": "input_run",
+   "sample": "se_illumina",
+   "run": "se_illumina_run1",
+   "run_number": 1,
+   "single_end": true,
+   "platform": "illumina",
+   "read_type": "short",
+   "files": [
+    "https://raw.githubusercontent.com/CDCgov/oamd-bio-test-data/qqq-1.0.0/bam_input/ubam_se.bam"
+   ],
+   "input_format": "bam"
+  },
+  {
+   "kind": "final_reads",
+   "sample": "se_illumina",
+   "files": [
+    {
+     "path": "s3://bucket/qqq/results/se_illumina/reads/se_illumina_run1_other.fq.gz",
+     "relative_path": "se_illumina/reads/se_illumina_run1_other.fq.gz"
+    }
+   ]
+  },
+  {
+   "kind": "bam_conversion",
+   "sample": "ubam_pe_illumina",
+   "run": "ubam_pe_illumina_run1",
+   "bam": "https://raw.githubusercontent.com/CDCgov/oamd-bio-test-data/qqq-1.0.0/bam_input/ubam_pe.bam",
+   "layout": "paired-end",
+   "orphan_reads": 0,
+   "orphans": null,
+   "orphan_sample": null
+  },
+  {
+   "kind": "final_reads",
+   "sample": "ubam_pe_illumina",
+   "files": [
+    {
+     "path": "s3://bucket/qqq/results/ubam_pe_illumina/reads/ubam_pe_illumina_run1_1.fq.gz",
+     "relative_path": "ubam_pe_illumina/reads/ubam_pe_illumina_run1_1.fq.gz"
+    },
+    {
+     "path": "s3://bucket/qqq/results/ubam_pe_illumina/reads/ubam_pe_illumina_run1_2.fq.gz",
+     "relative_path": "ubam_pe_illumina/reads/ubam_pe_illumina_run1_2.fq.gz"
+    }
+   ]
+  },
+  {
+   "kind": "input_run",
+   "sample": "ubam_pe_illumina",
+   "run": "ubam_pe_illumina_run1",
+   "run_number": 1,
+   "single_end": false,
+   "platform": "illumina",
+   "read_type": "short",
+   "files": [
+    "https://raw.githubusercontent.com/CDCgov/oamd-bio-test-data/qqq-1.0.0/bam_input/ubam_pe.bam"
+   ],
+   "input_format": "bam"
+  },
+  {
+   "kind": "bam_conversion",
+   "sample": "aligned_pe_illumina",
+   "run": "aligned_pe_illumina_run1",
+   "bam": "https://raw.githubusercontent.com/CDCgov/oamd-bio-test-data/qqq-1.0.0/bam_input/aligned_pe.sorted.bam",
+   "layout": "paired-end",
+   "orphan_reads": 0,
+   "orphans": null,
+   "orphan_sample": null
+  },
+  {
+   "kind": "input_run",
+   "sample": "aligned_pe_illumina",
+   "run": "aligned_pe_illumina_run1",
+   "run_number": 1,
+   "single_end": false,
+   "platform": "illumina",
+   "read_type": "short",
+   "files": [
+    "https://raw.githubusercontent.com/CDCgov/oamd-bio-test-data/qqq-1.0.0/bam_input/aligned_pe.sorted.bam"
+   ],
+   "input_format": "bam"
+  },
+  {
+   "kind": "final_reads",
+   "sample": "aligned_pe_illumina",
+   "files": [
+    {
+     "path": "s3://bucket/qqq/results/aligned_pe_illumina/reads/aligned_pe_illumina_run1_1.fq.gz",
+     "relative_path": "aligned_pe_illumina/reads/aligned_pe_illumina_run1_1.fq.gz"
+    },
+    {
+     "path": "s3://bucket/qqq/results/aligned_pe_illumina/reads/aligned_pe_illumina_run1_2.fq.gz",
+     "relative_path": "aligned_pe_illumina/reads/aligned_pe_illumina_run1_2.fq.gz"
+    }
+   ]
+  },
+  {
+   "kind": "bam_conversion",
+   "sample": "orphans_illumina",
+   "run": "orphans_illumina_run1",
+   "bam": "https://raw.githubusercontent.com/CDCgov/oamd-bio-test-data/qqq-1.0.0/bam_input/ubam_pe_orphans.bam",
+   "layout": "paired-end",
+   "orphan_reads": 100,
+   "orphans": "dropped",
+   "orphan_sample": null
+  },
+  {
+   "kind": "input_run",
+   "sample": "orphans_illumina",
+   "run": "orphans_illumina_run1",
+   "run_number": 1,
+   "single_end": false,
+   "platform": "illumina",
+   "read_type": "short",
+   "files": [
+    "https://raw.githubusercontent.com/CDCgov/oamd-bio-test-data/qqq-1.0.0/bam_input/ubam_pe_orphans.bam"
+   ],
+   "input_format": "bam"
+  },
+  {
+   "kind": "final_reads",
+   "sample": "orphans_illumina",
+   "files": [
+    {
+     "path": "s3://bucket/qqq/results/orphans_illumina/reads/orphans_illumina_run1_1.fq.gz",
+     "relative_path": "orphans_illumina/reads/orphans_illumina_run1_1.fq.gz"
+    },
+    {
+     "path": "s3://bucket/qqq/results/orphans_illumina/reads/orphans_illumina_run1_2.fq.gz",
+     "relative_path": "orphans_illumina/reads/orphans_illumina_run1_2.fq.gz"
+    }
+   ]
+  },
+  {
+   "kind": "bam_conversion",
+   "sample": "long_nanopore",
+   "run": "long_nanopore_run1",
+   "bam": "https://raw.githubusercontent.com/CDCgov/oamd-bio-test-data/qqq-1.0.0/bam_input/ubam_long_nanopore.bam",
+   "layout": "single-end",
+   "orphan_reads": 0,
+   "orphans": null,
+   "orphan_sample": null
+  },
+  {
+   "kind": "input_run",
+   "sample": "long_nanopore",
+   "run": "long_nanopore_run1",
+   "run_number": 1,
+   "single_end": true,
+   "platform": "nanopore",
+   "read_type": "long",
+   "files": [
+    "https://raw.githubusercontent.com/CDCgov/oamd-bio-test-data/qqq-1.0.0/bam_input/ubam_long_nanopore.bam"
+   ],
+   "input_format": "bam"
+  },
+  {
+   "kind": "final_reads",
+   "sample": "long_nanopore",
+   "files": [
+    {
+     "path": "s3://bucket/qqq/results/long_nanopore/reads/long_nanopore_run1_other.fq.gz",
+     "relative_path": "long_nanopore/reads/long_nanopore_run1_other.fq.gz"
+    }
+   ]
+  }
+ ]
+}

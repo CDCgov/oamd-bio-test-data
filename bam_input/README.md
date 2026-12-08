@@ -51,3 +51,14 @@ docker run --rm -u "$(id -u):$(id -g)" -v "$PWD/src:/src:ro" -v "$PWD/out:/out" 
 
 The `source_*` files here are `make_bams.sh`'s `pe_1`, `pe_2`, `se` and `long` outputs,
 renamed.
+
+## License
+
+Every read here, and the chr21 reference the aligned BAM was mapped to, is a subset or
+conversion of nf-core/test-datasets data (see Source above). nf-core/test-datasets is under the MIT License (<https://github.com/nf-core/test-datasets/blob/master/LICENSE>), which
+applies to these derived files; `make_bams.sh` is CC0, like this repository.
+
+The same `aligned_pe.sorted.bam`, `ubam_pe.bam`, `ubam_pe_orphans.bam` and `make_bams.sh`, byte
+for byte, are on the `modules` branch in `data/genomics/eukaryotes/homo_sapiens/bam_input/`,
+where the amd-ph-core `bam_to_fastq` tests read them. qqq 1.0.0's pipeline tests read this
+branch; see the repository README.

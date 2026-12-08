@@ -23,6 +23,45 @@ To subsequently clone other branches[^1]
 git remote set-branches --add origin [remote-branch]
 git fetch
 ```
+## The `qqq-1.0.0` branch
+
+Test data for cdcent/oamd-bio-qqq 1.0.x. qqq's tests reach it through
+`params.pipelines_testdata_base_path` (`https://raw.githubusercontent.com/CDCgov/oamd-bio-test-data`)
+joined with `/qqq-1.0.0/...`, or through the URLs in qqq's `conf/test*.config`,
+`tests/*.config` and `assets/samplesheet_test_bam*.csv`. Each directory has a README with
+sources, build commands and license.
+
+| directory | what it is | used by | built from (upstream file -> processing step) |
+| --- | --- | --- | --- |
+| `bam_input/` | BAM fixtures and the FASTQ each was built from | qqq's BAM-input pipeline tests (`assets/samplesheet_test_bam*.csv`) | nf-core/test-datasets `modules` `genomics/homo_sapiens/illumina/fastq/test_{1,2}.fastq.gz`, `test2_1.fastq.gz`, `genomics/homo_sapiens/genome/chr21/sequence/genome.fasta` and `5f09ab0...` `illumina/amplicon/sample1_R1.fastq.gz` -> first 2,000 reads or pairs -> `samtools import` / minimap2 (`make_bams.sh`) |
+| `references/sarscov2_genome.k31w15.idx` | deacon index | the default (`--dehoster deacon`) pipeline tests | nf-core/test-datasets `genomics/sarscov2/genome/genome.fasta` -> `deacon index build` (k31, w15) |
+| `references/hostile/sarscov2_genome/` | bowtie2 and minimap2 indexes, hostile's layout | the `--dehoster hostile` pipeline tests | the same `genome.fasta` -> `bowtie2-build`, `minimap2 -x map-ont -d` |
+| `references/sarscov2_genome.w32.db` | SRA Human Read Scrubber STAT database | the `--dehoster sra_scrubber` pipeline test | the same `genome.fasta` -> `build_index_of_each_file` (k32, w32) |
+| `qqq_run_report/` | the `QQQ_RUN_REPORT` module's manifests and tool reports | `modules/local/qqq_run_report/tests/main.nf.test` | tool reports from qqq `-profile test` runs on nf-core/test-datasets reads -> trimmed to the keys the script reads; plus synthetic files |
+
+The derived files are named for what they are (`sarscov2_genome`, the k and w of an index,
+`ubam_pe`, `source_pe_1`) rather than for their upstream file plus the processing step: qqq
+1.0.0 names them by these paths, so the table above gives each one's upstream file and step
+instead of renaming it.
+
+**Licenses.** Data built from nf-core/test-datasets keeps its MIT License
+(<https://github.com/nf-core/test-datasets/blob/master/LICENSE>); everything else here is CC0,
+like this repository (see below).
+
+**Files also on the `modules` branch.** Twelve files here are byte-identical (same git blob) to
+files on `modules`, where the amd-ph-core module and subworkflow tests read them:
+
+| here | on `modules` |
+| --- | --- |
+| `bam_input/{aligned_pe.sorted.bam,ubam_pe.bam,ubam_pe_orphans.bam,make_bams.sh}` | `data/genomics/eukaryotes/homo_sapiens/bam_input/` (same names) |
+| `references/sarscov2_genome.k31w15.idx` | `data/genomics/sars-cov-2/genome/index/deacon/genome.k31w15.idx` |
+| `references/hostile/sarscov2_genome/sarscov2_genome.{1,2,3,4,rev.1,rev.2}.bt2` | `data/genomics/sars-cov-2/genome/index/bowtie2/genome.*.bt2` |
+| `references/hostile/sarscov2_genome/sarscov2_genome.mmi` | `data/genomics/sars-cov-2/genome/index/minimap2/genome.mmi` |
+
+They stay on both: each pipeline's tests read only their own branch, so qqq 1.0.x's results do
+not change when `modules` changes, and hostile needs its index files under one directory and
+one basename, which the `modules` layout does not give.
+
 ## Public Domain Standard Notice
 This repository constitutes a work of the United States Government and is not
 subject to domestic copyright protection under 17 USC § 105. This repository is in

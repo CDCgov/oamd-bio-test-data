@@ -15,3 +15,8 @@ tests or in production. Two builds of each were byte-identical.
 bowtie2-build --threads 1 --seed 0 genome.fasta sarscov2_genome
 minimap2 -x map-ont -d sarscov2_genome.mmi genome.fasta   # the command hostile runs to build its own .mmi
 ```
+
+## License
+
+These indexes is built from nf-core/test-datasets `genomics/sarscov2/genome/genome.fasta`. nf-core/test-datasets is under the MIT License (<https://github.com/nf-core/test-datasets/blob/master/LICENSE>),
+which applies to these derived files.

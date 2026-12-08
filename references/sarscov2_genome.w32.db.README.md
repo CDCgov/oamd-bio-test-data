@@ -11,3 +11,8 @@
   build_index_of_each_file host.list 32 32 .w32.db
   mv genome.fasta.w32.db sarscov2_genome.w32.db
   ```
+
+## License
+
+This database is built from nf-core/test-datasets `genomics/sarscov2/genome/genome.fasta`. nf-core/test-datasets is under the MIT License (<https://github.com/nf-core/test-datasets/blob/master/LICENSE>),
+which applies to this derived file.

@@ -10,3 +10,8 @@
   ```bash
   deacon index build --threads 1 --output sarscov2_genome.k31w15.idx genome.fasta
   ```
+
+## License
+
+This index is built from nf-core/test-datasets `genomics/sarscov2/genome/genome.fasta`. nf-core/test-datasets is under the MIT License (<https://github.com/nf-core/test-datasets/blob/master/LICENSE>),
+which applies to this derived file.

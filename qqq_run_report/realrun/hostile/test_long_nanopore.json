@@ -1,0 +1,18 @@
+[
+ {
+  "version": "2.0.2",
+  "aligner": "minimap2",
+  "index": "sarscov2_genome.mmi",
+  "options": [
+   "reorder"
+  ],
+  "fastq1_in_name": "test_long_nanopore.merged.fastq.gz",
+  "fastq1_in_path": "/work/6c/5b0119f7126232af28cf89c6a26747/input_reads/test_long_nanopore.merged.fastq.gz",
+  "reads_in": 49139,
+  "reads_out": 504,
+  "reads_removed": 48635,
+  "reads_removed_proportion": 0.98974,
+  "fastq1_out_name": "test_long_nanopore.merged.clean.fastq.gz",
+  "fastq1_out_path": "test_long_nanopore.merged.clean.fastq.gz"
+ }
+]
