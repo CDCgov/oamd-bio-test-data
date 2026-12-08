@@ -36,6 +36,7 @@ All folders are structured in a similar way, with any genome-specific files in `
 - sars-cov-2
   - genome 
     - fa 
+  - `illumina/amplicon/sample1_R1.fastq.gz`: SARS-CoV-2 amplicon reads, a byte-identical copy of nf-core/test-datasets `illumina/amplicon/sample1_R1.fastq.gz` at `5f09ab0` (MIT License). Long-read input of the amd-ph-core `hostile/clean`, `fastq_dehost`, `fastq_trim_merge` and `qqq_read_prep` tests; see the README beside it
 - viral/measles: fixtures of the [MSATree](https://github.com/cdcent/oamd-bio-msatree) local module tests
   - `msatree_hashing/test_n450.fasta`: one 450-nt N-450 region (`Consensu_test_1:1232-1682`, in the `bedtools getfasta` name format); `msatree_hashing/n450_ref.fasta`: the N-450 region reference (450 nt). Used by `REGION_HASHING`
   - `prepare_data/test.msa.fasta`, `prepare_data/test.nwk`: an alignment of a reference (`D8_9171_REF`) and four measles samples, and a tree of the same five sequences; `prepare_data/test_metadata.csv`: test metadata for the four samples. Used by `PREPARE_DATA`
