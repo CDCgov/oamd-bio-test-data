@@ -1,0 +1,7 @@
+a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1  sampleA_illumina_1.downsampled.fastq.gz
+a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2  sampleA_illumina_2.downsampled.fastq.gz
+a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3  sampleA_illumina_run1.paired.fail.fastq.gz
+a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4  sampleA_illumina_run1_R1.fail.fastq.gz
+a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5  sampleA_illumina_run1_R2.fail.fastq.gz
+a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6  sampleA_illumina.matched_1.fastq.gz
+a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7  sampleA_illumina.matched_2.fastq.gz

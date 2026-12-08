@@ -1,0 +1,22 @@
+[
+ {
+  "version": "2.0.2",
+  "aligner": "bowtie2",
+  "index": "sarscov2_genome",
+  "options": [
+   "reorder"
+  ],
+  "fastq1_in_name": "test2_illumina_run1_R1.fastp.fastq.gz",
+  "fastq1_in_path": "/work/df/74ed192ac76c868ca22e4e38f2a9e8/input_reads/test2_illumina_run1_R1.fastp.fastq.gz",
+  "reads_in": 535442,
+  "reads_out": 535442,
+  "reads_removed": 0,
+  "reads_removed_proportion": 0.0,
+  "fastq2_in_name": "test2_illumina_run1_R2.fastp.fastq.gz",
+  "fastq2_in_path": "/work/df/74ed192ac76c868ca22e4e38f2a9e8/input_reads/test2_illumina_run1_R2.fastp.fastq.gz",
+  "fastq1_out_name": "test2_illumina_run1_R1.fastp.clean_1.fastq.gz",
+  "fastq1_out_path": "test2_illumina_run1_R1.fastp.clean_1.fastq.gz",
+  "fastq2_out_name": "test2_illumina_run1_R2.fastp.clean_2.fastq.gz",
+  "fastq2_out_path": "test2_illumina_run1_R2.fastp.clean_2.fastq.gz"
+ }
+]

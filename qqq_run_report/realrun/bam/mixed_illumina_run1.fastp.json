@@ -1,0 +1,53 @@
+{
+ "summary": {
+  "fastp_version": "1.4.0",
+  "sequencing": "paired end (106 cycles + 105 cycles)",
+  "before_filtering": {
+   "total_reads": 4000,
+   "total_bases": 400229,
+   "q20_bases": 32047,
+   "q30_bases": 0,
+   "q20_rate": 0.0800717,
+   "q30_rate": 0,
+   "read1_mean_length": 100,
+   "read2_mean_length": 100,
+   "gc_content": 0.42374
+  },
+  "after_filtering": {
+   "total_reads": 4000,
+   "total_bases": 400073,
+   "q20_bases": 32038,
+   "q30_bases": 0,
+   "q20_rate": 0.0800804,
+   "q30_rate": 0,
+   "read1_mean_length": 100,
+   "read2_mean_length": 100,
+   "gc_content": 0.423688
+  }
+ },
+ "filtering_result": {
+  "passed_filter_reads": 4000,
+  "low_quality_reads": 0,
+  "too_many_N_reads": 0,
+  "adapter_dimer_reads": 0,
+  "too_short_reads": 0,
+  "too_long_reads": 0
+ },
+ "adapter_cutting": {
+  "adapter_trimmed_reads": 6,
+  "adapter_trimmed_bases": 156,
+  "read1_adapter_sequence": "unspecified",
+  "read2_adapter_sequence": "unspecified",
+  "read1_adapter_counts": {
+   "TCAGGAGCAAGATGGGCAAG": 1,
+   "CACTTCTGGAGAGCATGAAACCTCCTTTA": 1,
+   "GTTGCCGCCACTGCTTCCCCTGCTGCAGG": 1
+  },
+  "read2_adapter_counts": {
+   "TGACAGCACCACTTGCCCAT": 1,
+   "GAGCATCTTCATCAAGGATTTTTCATGGT": 1,
+   "GTGCCGCTCCCCCTGCAGCAGGGGAAGCA": 1
+  }
+ },
+ "command": "fastp --in1 mixed_illumina_run1_R1.fastq.gz --in2 mixed_illumina_run1_R2.fastq.gz --out1 mixed_illumina_run1_R1.fastp.fastq.gz --out2 mixed_illumina_run1_R2.fastp.fastq.gz --json mixed_illumina_run1.fastp.json --html mixed_illumina_run1.fastp.html --failed_out mixed_illumina_run1.paired.fail.fastq.gz --unpaired1 mixed_illumina_run1_R1.fail.fastq.gz --unpaired2 mixed_illumina_run1_R2.fail.fastq.gz --thread 2 --detect_adapter_for_pe "
+}

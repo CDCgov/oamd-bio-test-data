@@ -1,0 +1,35 @@
+{
+ "summary": {
+  "fastp_version": "1.4.0",
+  "sequencing": "single end (151 cycles)",
+  "before_filtering": {
+   "total_reads": 100,
+   "total_bases": 13897,
+   "q20_bases": 12922,
+   "q30_bases": 12281,
+   "q20_rate": 0.929841,
+   "q30_rate": 0.883716,
+   "read1_mean_length": 138,
+   "gc_content": 0.390732
+  },
+  "after_filtering": {
+   "total_reads": 99,
+   "total_bases": 13818,
+   "q20_bases": 12877,
+   "q30_bases": 12237,
+   "q20_rate": 0.9319,
+   "q30_rate": 0.885584,
+   "read1_mean_length": 139,
+   "gc_content": 0.390939
+  }
+ },
+ "filtering_result": {
+  "passed_filter_reads": 99,
+  "low_quality_reads": 1,
+  "too_many_N_reads": 0,
+  "adapter_dimer_reads": 0,
+  "too_short_reads": 0,
+  "too_long_reads": 0
+ },
+ "command": "fastp --in1 real_illumina_run1.fastq.gz --out1 real_illumina_run1.fastp.fastq.gz --thread 3 --json real_illumina_run1.fastp.json --html real_illumina_run1.fastp.html --failed_out real_illumina_run1.fail.fastq.gz "
+}

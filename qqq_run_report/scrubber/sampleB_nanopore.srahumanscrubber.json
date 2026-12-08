@@ -1,0 +1,10 @@
+{
+  "tool": "sra-human-scrubber",
+  "database": "human_filter.db.20260706v2",
+  "mode": "remove",
+  "paired": false,
+  "reads_in": 27686,
+  "reads_out": 0,
+  "reads_removed": 27686,
+  "reads_masked": 0
+}
