@@ -1,0 +1,56 @@
+Assembly	D8_9171_REF.consensus
+# contigs (>= 0 bp)	1
+# contigs (>= 1000 bp)	1
+# contigs (>= 5000 bp)	1
+# contigs (>= 10000 bp)	1
+# contigs (>= 25000 bp)	0
+# contigs (>= 50000 bp)	0
+Total length (>= 0 bp)	15894
+Total length (>= 1000 bp)	15894
+Total length (>= 5000 bp)	15894
+Total length (>= 10000 bp)	15894
+Total length (>= 25000 bp)	0
+Total length (>= 50000 bp)	0
+# contigs	1
+Largest contig	15894
+Total length	15894
+Reference length	15894
+GC (%)	47.34
+Reference GC (%)	47.34
+N50	15894
+NG50	15894
+N90	15894
+NG90	15894
+auN	15894.0
+auNG	15894.0
+L50	1
+LG50	1
+L90	1
+LG90	1
+# misassemblies	0
+# misassembled contigs	0
+Misassembled contigs length	0
+# local misassemblies	0
+# scaffold gap ext. mis.	0
+# scaffold gap loc. mis.	0
+# unaligned mis. contigs	0
+# unaligned contigs	0 + 0 part
+Unaligned length	0
+Genome fraction (%)	100.000
+Duplication ratio	1.000
+# N's per 100 kbp	0.00
+# mismatches per 100 kbp	0.00
+# indels per 100 kbp	0.00
+# genomic features	13 + 0 part
+Largest alignment	15894
+Total aligned length	15894
+NA50	15894
+NGA50	15894
+NA90	15894
+NGA90	15894
+auNA	15894.0
+auNGA	15894.0
+LA50	1
+LGA50	1
+LA90	1
+LGA90	1
