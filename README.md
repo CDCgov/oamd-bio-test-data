@@ -23,6 +23,16 @@ To subsequently clone other branches[^1]
 git remote set-branches --add origin [remote-branch]
 git fetch
 ```
+## viralrecon test data provenance
+
+### `genomes/freyja/`
+
+Pinned Freyja files for the viralrecon `test_nanopore` pipeline test (`--freyja_barcodes`, `--freyja_lineages`), so the test does not download a new database on every run.
+
+- `usher_barcodes.feather` and `curated_lineages.json`, written by `freyja update` (Freyja 2.0.3, container `quay.io/biocontainers/freyja:2.0.3--pyhdfd78af_0`, the version in the pipeline's Freyja modules).
+- Barcode update stamp from `freyja update`: `12_17_2026-05-07`.
+- Regenerate with: `docker run --rm -v $PWD:/w -w /w quay.io/biocontainers/freyja:2.0.3--pyhdfd78af_0 freyja update --outdir freyja_db`.
+
 ## Public Domain Standard Notice
 This repository constitutes a work of the United States Government and is not
 subject to domestic copyright protection under 17 USC § 105. This repository is in
