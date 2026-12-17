@@ -33,6 +33,15 @@ Pinned Freyja files for the viralrecon `test_nanopore` pipeline test (`--freyja_
 - Barcode update stamp from `freyja update`: `12_17_2026-05-07`.
 - Regenerate with: `docker run --rm -v $PWD:/w -w /w quay.io/biocontainers/freyja:2.0.3--pyhdfd78af_0 freyja update --outdir freyja_db`.
 
+### `genomes/measles/vadr/mev_test.tar.gz`
+
+A small single-reference VADR model library (model key `mev_test`) for the viralrecon `test_measles` pipeline test (`--vadr_model_dir <this file> --vadr_model_name mev_test`). It checks that VADR runs and produces stable tables; it does not replace the production measles (`mev`) models.
+
+- Source: `genomes/measles/D8_9171_REF/D8_9171_REF.fasta` and `D8_9171_REF.gff` on this branch (gene and CDS features N, P/V/C, M, F, H, L), converted to a 5-column feature table.
+- Built with VADR 1.7 in `staphb/vadr:1.7`, the `VADR_RUN` container: `v-build.pl -f --infa build.fasta --inft D8_9171_REF.tbl --group Measles --subgroup D8 D8_9171_REF D8_9171_REF`. v-build needs an accession.version sequence name, so `build.fasta` names the sequence `D8_9171_REF.1`; the feature table header is `>Feature D8_9171_REF` (the model name).
+- Library: the v-build `.minfo`, `.cm` and `.fa` files copied to `mev_test.*` (with the `D8_9171_REF.vadr.protein.*` BLAST files and the protein HMMs as `mev_test.hmm`), then `cmpress`, `hmmpress`, `makeblastdb -dbtype nucl` and `esl-sfetch --index`. The archive holds one `mev_test/` folder, which the pipeline's `UNTAR` extracts.
+- Check, in a container limited to 2 CPUs and 6 GB: with the test's arguments (`--noseqnamemax --glsearch -s -r --split --cpu 2 --mdir mev_test --mkey mev_test`), D8_9171_REF, B3_MK513622_REF and an N-masked B3 sequence all PASS (all 12 gene and CDS features annotated in the N-masked sequence), in 1 to 2 s and under 100 MB. Full `cmalign` (VADR's default) needs more than 15 GB for a 16 kb genome, so the test uses glsearch.
+
 ## Public Domain Standard Notice
 This repository constitutes a work of the United States Government and is not
 subject to domestic copyright protection under 17 USC § 105. This repository is in
