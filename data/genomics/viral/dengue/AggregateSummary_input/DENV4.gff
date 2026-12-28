@@ -1,0 +1,5 @@
+##gff-version 3
+DENV4	Program	gene	70	10233	.	+	.	ID=gene-POLY;Name=POLY;gene=POLY;gene_biotype=protein_coding
+DENV4	Program	mRNA	70	10233	.	+	.	ID=rna-POLY;Parent=gene-POLY;Name=POLY;product=polyprotein
+DENV4	Program	exon	70	10233	.	+	.	ID=exon-POLY-1;Parent=rna-POLY
+DENV4	Program	CDS	70	10233	.	+	0	ID=cds-POLY;Parent=rna-POLY;Name=ACQ44406.1;product=polyprotein;protein_id=ACQ44406.1
