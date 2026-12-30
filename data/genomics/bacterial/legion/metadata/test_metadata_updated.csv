@@ -1,3 +1,3 @@
-sample_id,sample_collection_year,sample_type,sample_origin_country,sample_origin_state_province_territory,submitter_organization_name,environmental_site
-SRR33482938,2024,Clinical,USA,MI,MI,fountain in courtyard
-SRR11725329,2024,Environmental,USA,NY,NY,sink in room 112
+sample_id,leg_number,submitter_organization_name,sample_collection_year,sample_origin_country,sample_origin_state_province_territory,sample_type,environmental_site,organism,library_layout,library_preparation_kit,library_selection,library_source,library_strategy,sequencing_instrument,sequencing_platform,comments,device_sampled,host_disease,host_scientific_name,lab_consult_id,lrc_request_id,outbreak_related,travel_associated,sample_collection_month,sample_collection_date,sequencing_protocol_primer_set
+SRR33482938,,MI,2024,USA,MI,Clinical,fountain in courtyard,,,,,,,,,,,,,,,,,,,
+SRR11725329,,NY,2024,USA,NY,Environmental,sink in room 112,,,,,,,,,,,,,,,,,,,
