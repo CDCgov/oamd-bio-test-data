@@ -1,6 +1,6 @@
-sample_id,sample_collection_year,sample_type,sample_origin_country,sample_origin_state_province_territory,submitter_organization_name,environmental_site,st,Outbreak,submitter,ncbiERR,comments,altIdentifer
-GCA_044706175,2023,Clinical,USA,New York,New York,,Novel ST*,,New York,,,
-GCA_044706405,2025,Clinical,USA,California,California,hot tub,Novel ST*,,California,,,
-GCA_044706465,2024,Clinical,USA,Vermont,Vermont,sink in room 112,Novel ST*,,Vermont,,,
-GCA_047231135,2022,Clinical,USA,Michigan,Michigan,fountain in courtyard,Novel ST*,,Michigan,,,
-GCA_048783205,2025,Environmental,USA,California,California,cooling tower,Novel ST*,,California,,,
+sample_id,leg_number,submitter_organization_name,sample_collection_year,sample_origin_country,sample_origin_state_province_territory,sample_type,environmental_site,organism,library_layout,library_preparation_kit,library_selection,library_source,library_strategy,sequencing_instrument,sequencing_platform,comments,device_sampled,host_disease,host_scientific_name,lab_consult_id,lrc_request_id,outbreak_related,travel_associated,sample_collection_month,sample_collection_date,sequencing_protocol_primer_set
+GCA_044706175,,New York,2023,USA,New York,Clinical,,,,,,,,,,,,,,,,,,,,
+GCA_044706405,,California,2025,USA,California,Clinical,hot tub,,,,,,,,,,,,,,,,,,,
+GCA_044706465,,Vermont,2024,USA,Vermont,Clinical,sink in room 112,,,,,,,,,,,,,,,,,,,
+GCA_047231135,,Michigan,2022,USA,Michigan,Clinical,fountain in courtyard,,,,,,,,,,,,,,,,,,,
+GCA_048783205,,California,2025,USA,California,Environmental,cooling tower,,,,,,,,,,,,,,,,,,,
